@@ -1,0 +1,66 @@
+﻿<Page x:Class="VendingMachinesDesktop26.View.Pages.HomePage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:VendingMachinesDesktop26.View.Pages" 
+      xmlns:viewmodel="clr-namespace:VendingMachinesDesktop26.ViewModel" 
+      d:DataContext="{d:DesignInstance Type=viewmodel:HomeViewModel}"
+      mc:Ignorable="d" 
+      d:DesignHeight="450" d:DesignWidth="800"  Background="Gray"
+      Title="HomePage">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="1*"/>
+            <RowDefinition Height="5*"/>
+            <RowDefinition Height="6*"/>
+        </Grid.RowDefinitions>
+        <TextBlock Grid.Row="0" Text="Личный кабинет. Главная" 
+               VerticalAlignment="Center" FontSize="20" Margin="15 5"/>
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition/>
+                <ColumnDefinition/>
+                <ColumnDefinition/>
+            </Grid.ColumnDefinitions>
+            <Grid Grid.Column="0" Margin="20" Background="White">
+                <TextBlock Text="Эффективность сети" Margin="5"/>
+            </Grid>
+            <Grid Grid.Column="1" Margin="20" Background="White">
+                <TextBlock Text="Состояние сети" Margin="5"/>
+            </Grid>
+            <Grid Grid.Column="2" Margin="20" Background="White">
+                <TextBlock Text="Сводка" Margin="5"/>
+            </Grid>
+        </Grid>
+        <Grid Grid.Row="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="6*"/>
+                <ColumnDefinition Width="3*"/>
+            </Grid.ColumnDefinitions>
+            <Grid Grid.Column="0" Margin="20" Background="White">
+                <TextBlock Text="Динамика продаж за последние 10 дней" Margin="5"/>
+            </Grid>
+            <Grid Grid.Column="1" Margin="20" Background="White">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="2*"/>
+                    <RowDefinition Height="9*"/>
+                </Grid.RowDefinitions>
+                <TextBlock Grid.Row="0" Text="Новости" Margin="5"/>
+                <ListBox Grid.Row="1" ItemsSource="{Binding NewsList}">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <ListBoxItem Height="25" Width="200" >
+                                <StackPanel Orientation="Horizontal" Height="100">
+                                    <TextBlock Text="{Binding date}" Margin="5" Foreground="Black"/>
+                                    <TextBlock Text="{Binding text}" Margin="5" Foreground="Black"/>
+                                </StackPanel>
+                            </ListBoxItem>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </Grid>
+        </Grid>
+    </Grid>
+</Page>

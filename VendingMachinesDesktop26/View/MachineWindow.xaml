@@ -1,0 +1,82 @@
+﻿<Window x:Class="VendingMachinesDesktop26.View.MachineWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:VendingMachinesDesktop26.View"
+        mc:Ignorable="d"
+        Title="MachineWindow" Height="700" Width="600">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="1*"/>
+            <RowDefinition Height="9*"/>
+            <RowDefinition Height="1*"/>
+        </Grid.RowDefinitions>
+        <TextBlock Text="Создание торгового автомата" 
+                   VerticalAlignment="Center" FontSize="25" Margin="10 5" />
+        <Grid Grid.Row="1">
+            <Grid.RowDefinitions>
+                <RowDefinition/>
+                <RowDefinition/>
+                <RowDefinition/>
+                <RowDefinition/>
+                <RowDefinition/>
+                <RowDefinition/>
+                <RowDefinition/>
+                <RowDefinition/>
+                <RowDefinition/>
+                <RowDefinition/>
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition/>
+                <ColumnDefinition/>
+                <ColumnDefinition/>
+            </Grid.ColumnDefinitions>
+            <StackPanel Grid.Row="0" Grid.Column="0" Orientation="Vertical" Margin="15 5">
+                <Label Content="Название ТА"/>
+                <TextBox/>
+            </StackPanel>
+            <StackPanel Grid.Row="1" Grid.Column="0" Orientation="Vertical" Margin="15 5">
+                <Label Content="Режим работы"/>
+                <TextBox/>
+            </StackPanel>
+            <StackPanel Grid.Row="2" Grid.Column="0" Orientation="Vertical" Margin="15 5">
+                <Label Content="Адрес"/>
+                <TextBox/>
+            </StackPanel>
+            <StackPanel Grid.Row="3" Grid.Column="0" Orientation="Vertical" Margin="15 5">
+                <Label Content="Номер автомата"/>
+                <TextBox/>
+            </StackPanel>
+            <StackPanel Grid.Row="4" Grid.Column="0" Orientation="Vertical" Margin="15 5">
+                <Label Content="Товарная матрица"/>
+                <TextBox/>
+            </StackPanel>
+            <StackPanel Grid.Row="5" Grid.Column="0" Orientation="Vertical" Margin="15 5">
+                <Label Content="Клиент"/>
+                <TextBox/>
+            </StackPanel>
+            <StackPanel Grid.Row="6" Grid.Column="0" Orientation="Vertical" Margin="15 5">
+                <Label Content="техник-оператор"/>
+                <TextBox/>
+            </StackPanel>
+            <StackPanel Grid.Row="7" Grid.Column="0" Orientation="Vertical" Margin="15 5">
+                <Label Content="RFID карты обслуживания"/>
+                <TextBox/>
+            </StackPanel>
+            <StackPanel Grid.Row="8" Grid.Column="0" Orientation="Vertical" Margin="15 5">
+                <Label Content="Id кассы Kit online"/>
+                <TextBox/>
+            </StackPanel>
+            <StackPanel Grid.Row="9"  Grid.ColumnSpan="3" Orientation="Vertical" Margin="15 5">
+                <Label Content="Примечания"/>
+                <TextBox/>
+            </StackPanel>
+            
+        </Grid>
+        <StackPanel Grid.Row="2" Orientation="Horizontal">
+            <Button Content="Создать" Margin="15" Width="150" Background="LightBlue"/>
+            <Button Content="Отменить" Margin="15" Width="150"/> 
+        </StackPanel>
+    </Grid>
+</Window>

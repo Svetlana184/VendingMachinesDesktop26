@@ -1,0 +1,117 @@
+﻿<Window x:Class="VendingMachinesDesktop26.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:VendingMachinesDesktop26"
+        xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="450" Width="800">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="1*"/>
+            <RowDefinition Height="9*"/>
+        </Grid.RowDefinitions>
+        <Grid Grid.Row="0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition/>
+                <ColumnDefinition/>
+            </Grid.ColumnDefinitions>
+            <Image Grid.Column="0" Source="/Resources/Logo.png" Margin="5" Width="200" HorizontalAlignment="Left"/>
+            <Button Grid.Column="1" Width="150" HorizontalAlignment="Right" 
+                    Content="Автоматов А.А." Background="White">
+                <Button.ContextMenu>
+                    <ContextMenu>
+                        <MenuItem Header="Мой профиль"/>
+                        <MenuItem Header="Мои сессии"/>
+                        <MenuItem Header="Выход"/>
+                    </ContextMenu>
+                </Button.ContextMenu>
+            </Button>
+        </Grid>
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="3*"/>
+                <ColumnDefinition Width="7*"/>
+            </Grid.ColumnDefinitions>
+            <Grid Grid.Column="0" Background="black">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="1*"/>
+                    <RowDefinition Height="9*"/>
+                </Grid.RowDefinitions>
+                <TextBlock Grid.Row="0" Text="Навигация" Foreground="white" FontSize="20" Margin="5"/>
+                <StackPanel Orientation="Vertical" Grid.Row="1">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="Главная" Foreground="white" FontSize="15" Margin="10">
+                             <i:Interaction.Triggers>
+                                <i:EventTrigger EventName="MouseLeftButtonDown">
+                                    <i:InvokeCommandAction 
+                                        Command="{Binding HomePageCommand}"/>
+                                </i:EventTrigger>   
+                            </i:Interaction.Triggers>
+                        </TextBlock>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="Монитор ТА" Foreground="white" FontSize="15" Margin="10">
+                             <i:Interaction.Triggers>
+                                <i:EventTrigger EventName="MouseLeftButtonDown">
+                                    <i:InvokeCommandAction 
+                                        Command="{Binding MonitorPageCommand}"/>
+                                </i:EventTrigger>   
+                            </i:Interaction.Triggers>       
+                        </TextBlock>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal">
+                        <Expander  Background="Black" Margin="0 10" FontSize="15" Foreground="white" Header="Детальные отчеты">
+                            <TextBlock/>
+                        </Expander>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal">
+                        <Expander  Background="Black" Margin="0 10" FontSize="15" Foreground="white" Header="Учет ТМЦ" >
+                            <TextBlock/>
+                        </Expander>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal">
+                        <Expander  Background="Black" FontSize="15" Foreground="white" Header="Администрирование">
+                            <ListBox Background="Black" FontSize="15" Foreground="white">
+                                <ListBoxItem>
+                                    <TextBlock Text="Торговые автоматы">
+                                        <i:Interaction.Triggers>
+                                            <i:EventTrigger EventName="MouseLeftButtonDown">
+                                                <i:InvokeCommandAction 
+                                                    Command="{Binding AdminPageCommand}"/>
+                                            </i:EventTrigger>   
+                                        </i:Interaction.Triggers>       
+                                    </TextBlock>
+                                </ListBoxItem>
+                                <ListBoxItem>Компании</ListBoxItem>
+                                <ListBoxItem>Пользователи</ListBoxItem>
+                                <ListBoxItem>Модемы</ListBoxItem>
+                                <ListBoxItem>Дополнительные</ListBoxItem>
+                            </ListBox>
+                        </Expander>
+                    </StackPanel>
+                </StackPanel>
+            </Grid>
+            <Grid Grid.Column="1">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="1*"/>
+                    <RowDefinition Height="9*"/>
+                </Grid.RowDefinitions>
+                <Grid Grid.Row="0" Background="Black">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition/>
+                        <ColumnDefinition/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0" Text="ООО Торговые автоматы" Foreground="White" 
+                               VerticalAlignment="Center" Margin="5" FontSize="20" 
+                               HorizontalAlignment="Left"/>
+                    <TextBlock Grid.Column="1" Text="{Binding SelectedPageName}" Foreground="White"
+                               HorizontalAlignment="Right"
+                               VerticalAlignment="Center" Margin="5" FontSize="20"/>
+                </Grid>
+                <Frame Background="Gray" Grid.Row="1" Content="{Binding SelectedPage}" NavigationUIVisibility="Hidden"/>
+            </Grid>
+        </Grid>
+    </Grid>
+</Window>

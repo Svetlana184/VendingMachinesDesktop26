@@ -1,0 +1,25 @@
+﻿<Window x:Class="VendingMachinesDesktop26.View.LoginWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:VendingMachinesDesktop26.View"
+        mc:Ignorable="d"
+        Title="LoginWindow" Height="350" Width="400" Background="Black" Foreground="White">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition/>
+            <RowDefinition/>
+            <RowDefinition/>
+            <RowDefinition/>
+            <RowDefinition/>
+            <RowDefinition/>
+        </Grid.RowDefinitions>
+        <TextBlock Grid.Row="0" Text="Войти в систему" FontSize="35" TextAlignment="Center" />
+        <Label Grid.Row="1" Content="Почта" VerticalAlignment="Bottom" Foreground="White"/>
+        <TextBox Grid.Row="2" Margin="15 10"/>
+        <Label Grid.Row="3" Content="Пароль" VerticalAlignment="Bottom" Foreground="White"/>
+        <PasswordBox Grid.Row="4" Margin="15 10"/>
+        <Button Grid.Row="5" Content="Войти" Margin="75 8" Command="{Binding AuthCommand}"/>
+    </Grid>
+</Window>
