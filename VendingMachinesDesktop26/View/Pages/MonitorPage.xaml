@@ -5,9 +5,55 @@
       xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
       xmlns:local="clr-namespace:VendingMachinesDesktop26.View.Pages"
       mc:Ignorable="d" 
-      d:DesignHeight="450" d:DesignWidth="800"
+      d:DesignHeight="450" d:DesignWidth="800" Background="White"
       Title="MonitorPage">
     <Grid>
-       
+        <Grid.RowDefinitions>
+            <RowDefinition Height="2*"/>
+            <RowDefinition Height="2*"/>
+            <RowDefinition Height="12*"/>
+            <RowDefinition Height="2*"/>
+        </Grid.RowDefinitions>
+        <Grid Grid.Row="0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition/>
+                <ColumnDefinition/>
+            </Grid.ColumnDefinitions>
+            <StackPanel Grid.Column="0" Orientation="Vertical">
+                <TextBlock Text="Монитор торговых автоматов" FontSize="20" Margin="5 0" Foreground="LightBlue" FontWeight="Bold"/>
+            </StackPanel>
+        </Grid>
+        <Grid Grid.Row="1" VerticalAlignment="Center">
+            <Grid.RowDefinitions>
+                <RowDefinition/>
+                <RowDefinition/>
+            </Grid.RowDefinitions>
+            <TextBlock Text="Показать 50 записей"/>
+            <TextBox Width="200" Height="25" HorizontalAlignment="Center"/>
+            <StackPanel Grid.Row="1" Orientation="Horizontal" >
+                <Button Content="Применить" Background="LightBlue" Width="100" Height="25" Margin="0 0 5 0"/>
+                <Button Content="Очистить"  Width="100" Height="25"/>
+            </StackPanel>
+
+        </Grid>
+        <Grid Grid.Row="2">
+            <DataGrid
+                  AutoGenerateColumns="False" Grid.Row="3" IsReadOnly="True">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="#" Width="Auto" />
+                    <DataGridTextColumn Header="Торговый автомат" Width="Auto" />
+                    <DataGridTextColumn Header="Связь" Width="Auto" />
+                    <DataGridTextColumn Header="Загрузка" Width="Auto"/>
+                    <DataGridTextColumn Header="Денежные средства" Width="Auto" />
+                    <DataGridTextColumn Header="События" Width="Auto" />
+                    <DataGridTextColumn Header="Оборудование" Width="Auto"/>
+                    <DataGridTextColumn Header="Информация" Width="Auto"/>
+                    <DataGridTextColumn Header="Доп" Width="Auto"/>
+                </DataGrid.Columns>
+            </DataGrid>
+        </Grid>
+        <Grid Grid.Row="3">
+
+        </Grid>
     </Grid>
 </Page>
